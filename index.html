@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheLuckyHouse - Premium Luxury</title>
+    <!-- Fonts: Playfair Display for Luxury English Headings, Prompt for Thai -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="brand-title">
+            <h1>The<span>Lucky</span>House</h1>
+            <p class="brand-subtitle">EXQUISITE ESTATE MANAGEMENT</p>
+        </div>
+    </header>
+
+    <main class="luxury-container">
+        <header class="form-header">
+            <div class="profile-pic-container">
+                <img src="Profile.jpg" alt="Profile" class="profile-pic">
+            </div>
+            <h2>สรุปค่าใช้จ่าย</h2>
+            <div class="gold-line"></div>
+            <p>กรุณาเลือกข้อมูลเพื่อดูรายละเอียด
+        </header>
+
+        <form id="searchForm" class="luxury-form">
+            <!-- House Code -->
+            <div class="form-group">
+                <label for="houseCode">รหัสบ้าน</label>
+                <div class="select-box">
+                    <select id="houseCode" required>
+                        <option value="" disabled selected>--- เลือกรหัสบ้าน ---</option>
+                        <option value="A4">A4</option>
+                        <option value="A5">A5</option>
+                        <option value="A6">A6</option>
+                        <option value="A7">A7</option>
+                        <option value="A8">A8</option>
+                        <option value="A9">A9</option>
+                        <option value="A14">A14</option>
+                        <option value="A15">A15</option>
+                        <option value="ส่วนกลาง">ส่วนกลาง</option>
+                        <option value="all">รวมทั้งหมด</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Month -->
+            <div class="form-group">
+                <label for="month">เดือน</label>
+                <div class="select-box">
+                    <select id="month" required>
+                        <option value="" disabled selected>--- เลือกเดือน ---</option>
+                        <option value="01">มกราคม</option>
+                        <option value="02">กุมภาพันธ์</option>
+                        <option value="03">มีนาคม</option>
+                        <option value="04">เมษายน</option>
+                        <option value="05">พฤษภาคม</option>
+                        <option value="06">มิถุนายน</option>
+                        <option value="07">กรกฎาคม</option>
+                        <option value="08">สิงหาคม</option>
+                        <option value="09">กันยายน</option>
+                        <option value="10">ตุลาคม</option>
+                        <option value="11">พฤศจิกายน</option>
+                        <option value="12">ธันวาคม</option>
+                        <option value="all">รวมทั้งหมด</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Year -->
+            <div class="form-group">
+                <label for="year">ปี</label>
+                <div class="select-box">
+                    <select id="year" required>
+                        <option value="" disabled selected>--- เลือกปี ---</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="all">รวมทั้งหมด</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Expense Type -->
+            <div class="form-group">
+                <label for="expenseType">ประเภทค่าใช้จ่าย</label>
+                <div class="select-box">
+                    <select id="expenseType" required>
+                        <option value="" disabled selected>--- เลือกประเภท ---</option>
+                        <option value="labor">ค่าแรง</option>
+                        <option value="material">ค่าวัสดุ</option>
+                        <option value="common">ส่วนกลาง</option>
+                        <option value="all">รวมทุกประเภท (ทั้งหมด)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sub Expense Type -->
+            <div class="form-group">
+                <label for="subExpenseType">รายการย่อย</label>
+                <div class="select-box">
+                    <select id="subExpenseType">
+                        <option value="all" selected>--- เลือกรายการย่อย (ทั้งหมด) ---</option>
+                        <!-- ตัวเลือกรองจะถูกสร้างอัตโนมัติจากไฟล์ script.js ตามประเภทค่าใช้จ่ายหลัก -->
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gold" id="btnSubmit">
+                <span class="spinner"></span>
+                <span class="btn-text">ดูข้อมูล</span>
+            </button>
+        </form>
+
+    </main>
+
+    <!-- Result Area (Pop-up like / below) -->
+    <div id="resultSection" class="result-modal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn"><i class="ri-close-line"></i></button>
+
+            <div id="pdfContainer" class="pdf-receipt">
+                <div class="receipt-header">
+                    <h2 class="receipt-brand">TheLuckyHouse</h2>
+                    <p class="receipt-title">MONTHLY EXPENSE STATEMENT</p>
+                    <div class="receipt-gold-line"></div>
+                </div>
+
+                <div class="receipt-details">
+                    <div class="detail-row">
+                        <span>RESIDENCE NO. / รหัสบ้าน</span>
+                        <strong id="resHouseCode"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>BILLING PERIOD / ประจำเดือน</span>
+                        <strong id="resMonthYear"></strong>
+                    </div>
+                </div>
+
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th class="text-right">AMOUNT (THB)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody">
+                        <!-- JS Will Inject Data Here -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right summary-label">GRAND TOTAL</td>
+                            <td id="totalAmount" class="summary-amount text-right">0.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="receipt-footer">
+                    <p>ขอบคุณที่ไว้วางใจในการบริการของเรา</p>
+                    <p class="eng-footer">Thank you for your business</p>
+                </div>
+            </div>
+
+            <div id="actionButtons" style="display: flex; gap: 15px; width: 100%;">
+                <button id="printBtn" class="btn-export-gold" style="flex: 1;">
+                    <i class="ri-printer-line"></i> สั่งพิมพ์เอกสาร
+                </button>
+                <button id="saveBtn" class="btn-export-gold"
+                    style="flex: 1; background: var(--gold); color: var(--white);">
+                    <i class="ri-download-line"></i> บันทึก PDF ด่วน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Fullscreen Loader -->
+    <div id="globalLoader" class="global-loader">
+        <div class="loader-brand">The<span>Lucky</span>House</div>
+        <div class="loader-track">
+            <div class="loader-fill"></div>
+        </div>
+        <div class="loader-text">FETCHING SECURE DATA...</div>
+    </div>
+
+    <!-- html2pdf for robust PDF generation from HTML -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
