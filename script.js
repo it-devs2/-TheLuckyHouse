@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
         defaultOpt.selected = true;
         subExpenseTypeSelect.appendChild(defaultOpt);
 
+        // Add 'all' option at the TOP (ขึ้นบนเสมอ)
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = 'รวมรายการย่อย (ทั้งหมด)';
+        subExpenseTypeSelect.appendChild(allOpt);
+
         if (type === 'all' || !type) {
             // Load all with optgroups
             const groups = [
@@ -80,12 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 subExpenseTypeSelect.appendChild(opt);
             });
         }
-
-        // Add 'all' option at the very bottom
-        const allOpt = document.createElement('option');
-        allOpt.value = 'all';
-        allOpt.textContent = 'รวมรายการย่อย (ทั้งหมด)';
-        subExpenseTypeSelect.appendChild(allOpt);
     }
 
     expenseTypeSelect.addEventListener('change', (e) => populateSubExpense(e.target.value));

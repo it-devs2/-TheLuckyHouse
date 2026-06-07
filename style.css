@@ -1,5 +1,5 @@
 /* Modern Bright Luxury Theme Styles */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&family=Outfit:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600;700&family=Outfit:wght@300;400;600&display=swap');
 
 :root {
     --gold: #C5A059;
@@ -17,7 +17,7 @@
 
 body {
     background-color: var(--bg-main);
-    font-family: 'Prompt', sans-serif;
+    font-family: 'Prompt', 'Sarabun', 'Leelawadee UI', 'Tahoma', sans-serif;
     color: var(--black-text);
     min-height: 100vh;
 }
@@ -468,13 +468,24 @@ h1, h2, h3, .receipt-brand, .brand-title, .receipt-title {
    PRINT & NATIVE PDF EXPORT STYLE
    ------------------------------------- */
 @media print {
-    @page { 
-        size: A4 portrait; 
-        margin: 15mm; 
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
     }
     body {
         background: #fff !important;
         color: #000 !important;
+        /* ใช้ฟอนต์ที่เสถียรกับการ render ภาษาไทยตอนพิมพ์ PDF (กัน สระ/วรรณยุกต์เพี้ยน) */
+        font-family: 'Sarabun', 'Leelawadee UI', 'Tahoma', sans-serif !important;
+    }
+    /* บังคับให้ทุก element ใน receipt ใช้ฟอนต์ Thai ที่เสถียร */
+    .pdf-receipt,
+    .pdf-receipt * {
+        font-family: 'Sarabun', 'Leelawadee UI', 'Tahoma', sans-serif !important;
+    }
+    /* คงหัวกระดาษและ label อังกฤษให้ใช้ฟอนต์เดิม */
+    .receipt-brand, .receipt-title, .detail-row strong, .receipt-footer .eng-footer {
+        font-family: 'Playfair Display', 'Sarabun', serif !important;
     }
     .hero-section, .luxury-container, #globalLoader {
         display: none !important;
@@ -493,6 +504,7 @@ h1, h2, h3, .receipt-brand, .brand-title, .receipt-title {
         max-width: 100% !important;
         animation: none !important;
         overflow: visible !important;
+        max-height: none !important;
     }
     .close-btn, #actionButtons {
         display: none !important;
@@ -510,5 +522,44 @@ h1, h2, h3, .receipt-brand, .brand-title, .receipt-title {
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    /* ---------- PAGE BREAK CONTROL ---------- */
+    /* หัวเอกสาร / รายละเอียดบ้าน / footer — ห้ามตัดกลาง */
+    .receipt-header,
+    .receipt-details,
+    .receipt-footer {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    /* ตารางทั้งหมด — ยอมให้ตัดข้ามหน้าได้ แต่ห้ามตัดกลางแถว */
+    .receipt-table {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+    .receipt-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: auto;
+    }
+    /* ให้ thead ซ้ำที่หัวของทุกหน้าเวลาตารางยาวเกิน 1 หน้า */
+    .receipt-table thead {
+        display: table-header-group;
+    }
+    .receipt-table tfoot {
+        display: table-row-group;
+    }
+    /* ไม่ให้แถวรวม (GRAND TOTAL) ถูกตัดออกจากแถวก่อนหน้า */
+    .receipt-table tfoot tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    /* กัน badge และ ข้อความรายการ ไม่ให้ตัดกลางคำ */
+    .badge {
+        white-space: nowrap;
+    }
+    .receipt-table td {
+        word-break: keep-all;
+        overflow-wrap: break-word;
     }
 }
