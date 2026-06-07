@@ -240,61 +240,21 @@ document.addEventListener('DOMContentLoaded', () => {
         window.print();
     });
 
-    // 2. SAVE PDF DOWLOAD (html2pdf)
+    // 2. SAVE PDF (ใช้ window.print() เพื่อให้ Chrome render ภาษาไทยถูกต้อง — ไม่เพี้ยน)
+    // html2pdf/html2canvas มี bug รู้จักกัน: render Thai combining marks (สระ/วรรณยุกต์) ผิดตำแหน่ง
+    // วิธีนี้ user จะเห็น print dialog → เลือก "Save as PDF" → ได้ไฟล์ที่ตัวอักษรไทยเป๊ะ + vector คมชัด
     saveBtn.addEventListener('click', () => {
-        const element = document.getElementById('pdfContainer');
-        const modalContent = document.querySelector('.modal-content');
-        const resultSection = document.getElementById('resultSection');
-        
         const houseCode = document.getElementById('resHouseCode').innerText;
         const monthYearTxt = document.getElementById('resMonthYear').innerText;
 
-        const opt = {
-            margin: 15,
-            filename: `TheLuckyHouse_Statement_${houseCode}_${monthYearTxt.replace(/\s+/g, '_')}.pdf`,
-            image: { type: 'jpeg', quality: 1.0 },
-            html2canvas: { scale: 3, useCORS: true, scrollY: 0 },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
+        // ตั้ง document.title ชั่วคราว เพื่อให้ Chrome เสนอเป็น filename เริ่มต้นใน Save as PDF
+        const oldTitle = document.title;
+        document.title = `TheLuckyHouse_Statement_${houseCode}_${monthYearTxt.replace(/\s+/g, '_')}`;
 
-        const originalText = saveBtn.innerHTML;
-        saveBtn.innerHTML = '<i class="ri-loader-4-line" style="animation: spin 1s linear infinite;"></i> กำลังบันทึก...';
-        saveBtn.style.pointerEvents = 'none';
+        window.print();
 
-        // 1) BREAK CONSTRAINTS SO CANVAS CAN READ FULL HEIGHT
-        const oldModalHeight = modalContent.style.maxHeight;
-        const oldModalOverflow = modalContent.style.overflowY;
-        const oldSectionAlign = resultSection.style.alignItems;
-        
-        modalContent.style.maxHeight = 'none';
-        modalContent.style.overflowY = 'visible';
-        resultSection.style.alignItems = 'flex-start'; 
-
-        // Scroll to top
-        resultSection.scrollTop = 0;
-        modalContent.scrollTop = 0;
-
-        setTimeout(() => {
-            html2pdf().set(opt).from(element).save().then(() => {
-                // 2) RESTORE CONSTRAINTS
-                modalContent.style.maxHeight = oldModalHeight;
-                modalContent.style.overflowY = oldModalOverflow;
-                resultSection.style.alignItems = oldSectionAlign;
-                
-                saveBtn.innerHTML = originalText;
-                saveBtn.style.pointerEvents = 'auto';
-            }).catch(err => {
-                console.error("PDF Export Error: ", err);
-                alert("เกิดข้อผิดพลาดในการโหลด PDF");
-                
-                modalContent.style.maxHeight = oldModalHeight;
-                modalContent.style.overflowY = oldModalOverflow;
-                resultSection.style.alignItems = oldSectionAlign;
-                
-                saveBtn.innerHTML = originalText;
-                saveBtn.style.pointerEvents = 'auto';
-            });
-        }, 300); // Give browser time to repaint full height DOM
+        // คืนค่า title หลัง dialog เปิด (ใช้ setTimeout ให้พ้น print stack ก่อน)
+        setTimeout(() => { document.title = oldTitle; }, 1000);
     });
 
     /**

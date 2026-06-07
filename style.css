@@ -465,6 +465,27 @@ h1, h2, h3, .receipt-brand, .brand-title, .receipt-title {
 }
 
 /* -------------------------------------
+   PDF EXPORT MODE (html2pdf / html2canvas)
+   ใช้ตอนกดปุ่ม "บันทึก PDF ด่วน" — สลับฟอนต์ชั่วคราวเป็น Sarabun
+   เพื่อกัน html2canvas render สระ/วรรณยุกต์ภาษาไทยเพี้ยน
+   ------------------------------------- */
+.pdf-export-mode,
+.pdf-export-mode * {
+    font-family: 'Sarabun', 'Leelawadee UI', 'Tahoma', sans-serif !important;
+}
+/* คงหัวอังกฤษให้สวยงาม */
+.pdf-export-mode .receipt-brand,
+.pdf-export-mode .receipt-title,
+.pdf-export-mode .detail-row strong,
+.pdf-export-mode .receipt-footer .eng-footer {
+    font-family: 'Playfair Display', 'Sarabun', serif !important;
+}
+/* คอลัมน์วันที่/จำนวนเงินใช้ตัวเลขแบบเดิม */
+.pdf-export-mode .receipt-table td[style*="Outfit"] {
+    font-family: 'Outfit', 'Sarabun', sans-serif !important;
+}
+
+/* -------------------------------------
    PRINT & NATIVE PDF EXPORT STYLE
    ------------------------------------- */
 @media print {
@@ -561,5 +582,29 @@ h1, h2, h3, .receipt-brand, .brand-title, .receipt-title {
     .receipt-table td {
         word-break: keep-all;
         overflow-wrap: break-word;
+    }
+
+    /* ---------- กันตัวเลขในคอลัมน์ AMOUNT ถูกตัดที่ขอบขวา ---------- */
+    /* ปัญหา: td มี padding ซ้าย-ขวา = 0 ทำให้ตัวเลขชิดขอบกระดาษจนถูก clip */
+    .receipt-table th,
+    .receipt-table td {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+    .receipt-table th.text-right,
+    .receipt-table td.text-right {
+        white-space: nowrap !important;
+        padding-right: 4px !important;
+        text-align: right !important;
+    }
+    /* แถวรวม (GRAND TOTAL) ก็เช่นกัน */
+    .receipt-table tfoot .summary-amount,
+    .receipt-table tfoot .summary-label {
+        white-space: nowrap !important;
+        padding-right: 4px !important;
+    }
+    /* ให้ pdf-receipt มี padding ขอบเล็กน้อย กันตัวเลขชนขอบหน้ากระดาษ */
+    .pdf-receipt {
+        padding: 0 4mm !important;
     }
 }
